@@ -3,7 +3,14 @@
 <img align="right" src="docs/images/bongocat-preview.png" alt="BongoCat reacting to keyboard and pointer input" width="215">
 
 BongoCat is a native macOS desktop companion that reacts to keyboard, pointer, mouse, and game controller input.
+In a local idle test, the upstream Tauri app ran five processes at 35% CPU, so this port draws the same cat natively in one process.
 It uses SwiftUI, AppKit, Metal, and Live2D Cubism without a WebView, JavaScript runtime, or Rust runtime.
+
+- Ships the standard, keyboard, and gamepad cat models.
+- Floats in a transparent window you can lock, resize from 10% to 500%, and click through.
+- Reads keystrokes through a listen-only event tap that cannot change them, and keeps input in memory only.
+- Idles at 0.0% CPU and 135 MB in the comparison below.
+- Builds and runs from source on your own Mac without administrator access.
 
 **macOS 26+ · Swift · AppKit · Metal · MIT**
 
